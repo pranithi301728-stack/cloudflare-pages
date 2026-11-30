@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SheetCraft | Tax, Bookkeeping & Expense Spreadsheets</title>
+  <meta name="description" content="Practical tax checklists, bookkeeping templates, and expense trackers for small businesses and freelancers. Start with our free starter sheet." />
+  <link rel="canonical" href="https://yourdomain.com/" />
+
+  <!-- Pinterest Domain Verification Tag (paste exact code from Pinterest Business Settings) -->
+  <meta name="p:domain_verify" content="REPLACE_WITH_PINTEREST_META_CONTENT" />
+
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">SheetCraft</a>
+      <nav>
+        <a href="/tax-prep-checklists/">Tax Prep</a>
+        <a href="/small-business-bookkeeping/">Bookkeeping</a>
+        <a href="/freelance-expense-trackers/">Expenses</a>
+        <a href="/tax-deduction-spreadsheets/">Deductions</a>
+        <a href="/budget-cash-flow/">Budget</a>
+      </nav>
+    </header>
+
+    <span class="badge">Free Starter Sheet Included</span>
+    <h1>Organize Your Taxes, Expenses & Monthly Numbers Without Messy Spreadsheets</h1>
+    <p class="lead">Choose the topic page that matches what you are working on right now, grab the free starter sheet, or explore the full $22 Tax Vault.</p>
+
+    <div class="topics-grid">
+      <a class="topic-card" href="/tax-prep-checklists/">
+        <strong>Tax Prep Checklists</strong>
+        <p>Step-by-step filing prep, documents, and deadline checklists.</p>
+      </a>
+      <a class="topic-card" href="/small-business-bookkeeping/">
+        <strong>Small Business Bookkeeping</strong>
+        <p>Clean monthly income, expense, and cash summary templates.</p>
+      </a>
+      <a class="topic-card" href="/freelance-expense-trackers/">
+        <strong>Freelance Expense Trackers</strong>
+        <p>Track contractor costs, receipts, and client project spend.</p>
+      </a>
+      <a class="topic-card" href="/tax-deduction-spreadsheets/">
+        <strong>Tax Deduction Spreadsheets</strong>
+        <p>Spot and log potential write-offs before filing season.</p>
+      </a>
+      <a class="topic-card" href="/budget-cash-flow/">
+        <strong>Personal Budget & Cash Flow</strong>
+        <p>Keep monthly bills, savings targets, and cash flow clear.</p>
+      </a>
+    </div>
+
+    <div class="optin-box">
+      <h2>Get the Free Starter Sheet</h2>
+      <p>Enter your email below to receive the free starter sheet directly in your inbox—no Make.com credits used.</p>
+      <!-- PASTE SYSTEME.IO EMBEDDED OPT-IN FORM CODE HERE -->
+      <a class="btn" href="https://YOUR-STORE.lemonsqueezy.com/checkout/buy/FREE-STARTER-ID">Claim Free Starter Sheet</a>
+    </div>
+
+    <div class="upsell">
+      <h3>Ready for the Complete System?</h3>
+      <p>Get all templates and checklists together in the <strong>$22 Tax Vault</strong>.</p>
+      <a href="https://YOUR-STORE.lemonsqueezy.com/checkout/buy/TAX-VAULT-22-ID">View the $22 Tax Vault</a>
+    </div>
+
+    <footer>
+      <p>SheetCraft • Practical templates for everyday financial organization.</p>
+    </footer>
+  </div>
+
+  <!-- Keeps incoming UTM query parameters intact for attribution -->
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (![...params.keys()].length) return;
+      document.querySelectorAll('a[href]').forEach((link) => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
+        try {
+          const url = new URL(href, window.location.origin);
+          params.forEach((value, key) => {
+            if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+          });
+          link.setAttribute('href', url.toString());
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
