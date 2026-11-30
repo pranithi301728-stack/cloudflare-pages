@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Budget & Cash Flow Templates | SheetCraft</title>
+  <meta name="description" content="Plan monthly cash flow, bills, and savings goals with clean spreadsheet templates. Grab the free starter sheet." />
+  <link rel="canonical" href="https://yourdomain.com/budget-cash-flow/" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">SheetCraft</a>
+      <nav><a href="/">All Topics</a></nav>
+    </header>
+
+    <span class="badge">Board: Personal Budget & Cash Flow Templates</span>
+    <h1>Plan Monthly Cash Flow Without Overcomplicated Budgets</h1>
+    <p class="lead">See where your money goes each month, plan upcoming bills ahead of time, and build steady savings habits with a simple sheet.</p>
+
+    <div class="card">
+      <h2>Practical Cash Flow Clarity</h2>
+      <ul class="checklist">
+        <li><strong>Income vs. Essential Bills:</strong> Compare expected monthly income against fixed commitments at a glance.</li>
+        <li><strong>Savings & Buffer Tracking:</strong> Keep a clear eye on reserves and short-term goals.</li>
+        <li><strong>Simple Weekly Check-Ins:</strong> Spend a few minutes updating numbers without spreadsheet overwhelm.</li>
+      </ul>
+    </div>
+
+    <div class="optin-box">
+      <h2>Claim the Free Starter Sheet</h2>
+      <p>Enter your email to get the free starter sheet delivered automatically.</p>
+      <!-- PASTE SYSTEME.IO EMBEDDED OPT-IN FORM CODE HERE -->
+      <a class="btn" href="https://YOUR-STORE.lemonsqueezy.com/checkout/buy/FREE-STARTER-ID">Get Free Starter Sheet</a>
+    </div>
+
+    <div class="upsell">
+      <h3>Explore the Full Vault</h3>
+      <p>Get the <strong>$22 Tax Vault</strong> for our complete collection of spreadsheets and checklists.</p>
+      <a href="https://YOUR-STORE.lemonsqueezy.com/checkout/buy/TAX-VAULT-22-ID">Get the $22 Tax Vault</a>
+    </div>
+
+    <footer><a href="/">Back to SheetCraft Home</a></footer>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (![...params.keys()].length) return;
+      document.querySelectorAll('a[href]').forEach((link) => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
+        try {
+          const url = new URL(href, window.location.origin);
+          params.forEach((value, key) => {
+            if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+          });
+          link.setAttribute('href', url.toString());
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
