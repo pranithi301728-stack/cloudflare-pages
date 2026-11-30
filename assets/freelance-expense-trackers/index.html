@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Expense Trackers & Cost Logs | SheetCraft</title>
+  <meta name="description" content="Track freelance software, tools, and project expenses cleanly all year. Grab the free starter sheet to get started." />
+  <link rel="canonical" href="https://yourdomain.com/freelance-expense-trackers/" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">SheetCraft</a>
+      <nav><a href="/">All Topics</a></nav>
+    </header>
+
+    <span class="badge">Board: Freelance Expense Trackers</span>
+    <h1>Track Freelance Expenses Without Losing Small Receipts</h1>
+    <p class="lead">Subscriptions, tools, and client costs add up fast when you work solo. Keep every expense logged in one straightforward tracker.</p>
+
+    <div class="card">
+      <h2>Designed for Solo Builders & Freelancers</h2>
+      <ul class="checklist">
+        <li><strong>Recurring Tool & Software Log:</strong> See every monthly and annual subscription in one clear view.</li>
+        <li><strong>Receipt & Date Tracking:</strong> Log dates, vendors, amounts, and notes as expenses happen.</li>
+        <li><strong>Clear Profit Picture:</strong> Know your true net earnings after business costs.</li>
+      </ul>
+    </div>
+
+    <div class="optin-box">
+      <h2>Grab the Free Starter Sheet</h2>
+      <p>Get the free starter sheet sent straight to your inbox.</p>
+      <!-- PASTE SYSTEME.IO EMBEDDED OPT-IN FORM CODE HERE -->
+      <a class="btn" href="https://YOUR-STORE.lemonsqueezy.com/checkout/buy/FREE-STARTER-ID">Get Free Starter Sheet</a>
+    </div>
+
+    <div class="upsell">
+      <h3>Need the Complete System?</h3>
+      <p>Check out the <strong>$22 Tax Vault</strong> for our full set of spreadsheets and guides.</p>
+      <a href="https://YOUR-STORE.lemonsqueezy.com/checkout/buy/TAX-VAULT-22-ID">Get the $22 Tax Vault</a>
+    </div>
+
+    <footer><a href="/">Back to SheetCraft Home</a></footer>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (![...params.keys()].length) return;
+      document.querySelectorAll('a[href]').forEach((link) => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
+        try {
+          const url = new URL(href, window.location.origin);
+          params.forEach((value, key) => {
+            if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+          });
+          link.setAttribute('href', url.toString());
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
