@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tax Deduction Spreadsheets & Write-Off Trackers | SheetCraft</title>
+  <meta name="description" content="Log potential business deductions and expense categories throughout the year. Start with our free starter sheet." />
+  <link rel="canonical" href="https://yourdomain.com/tax-deduction-spreadsheets/" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">SheetCraft</a>
+      <nav><a href="/">All Topics</a></nav>
+    </header>
+
+    <span class="badge">Board: Tax Deduction Spreadsheets</span>
+    <h1>Keep Potential Business Deductions Organized All Year</h1>
+    <p class="lead">Good record-keeping makes reviewing business expenses much smoother when tax season arrives. Track categories as you go instead of guessing later.</p>
+
+    <div class="card">
+      <h2>How It Helps Your Workflow</h2>
+      <ul class="checklist">
+        <li><strong>Category-Based Tracking:</strong> Group business expenses cleanly so nothing gets buried in bank statements.</li>
+        <li><strong>Notes & Context Column:</strong> Record why an expense was incurred while the detail is still fresh.</li>
+        <li><strong>Year-Round Readiness:</strong> Keep your expense log updated in minutes each week.</li>
+      </ul>
+    </div>
+
+    <div class="optin-box">
+      <h2>Get the Free Starter Sheet</h2>
+      <p>Sign up below to receive the free starter sheet and follow-up tips.</p>
+      <!-- PASTE SYSTEME.IO EMBEDDED OPT-IN FORM CODE HERE -->
+      <a class="btn" href="https://YOUR-STORE.lemonsqueezy.com/checkout/buy/FREE-STARTER-ID">Get Free Starter Sheet</a>
+    </div>
+
+    <div class="upsell">
+      <h3>Want All Templates in One Place?</h3>
+      <p>Get the <strong>$22 Tax Vault</strong> for full spreadsheet resources and checklists.</p>
+      <a href="https://YOUR-STORE.lemonsqueezy.com/checkout/buy/TAX-VAULT-22-ID">Get the $22 Tax Vault</a>
+    </div>
+
+    <footer><a href="/">Back to SheetCraft Home</a></footer>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (![...params.keys()].length) return;
+      document.querySelectorAll('a[href]').forEach((link) => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
+        try {
+          const url = new URL(href, window.location.origin);
+          params.forEach((value, key) => {
+            if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+          });
+          link.setAttribute('href', url.toString());
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
