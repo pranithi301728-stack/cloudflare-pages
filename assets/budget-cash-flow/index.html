@@ -47,12 +47,38 @@
     <div class="upsell">
       <h3>Explore the Full Vault</h3>
       <p>Get the <strong>$22 Tax Vault</strong> for our complete collection of spreadsheets and checklists.</p>
-      <a class="btn" id="dynamic-cta" data-topic-id="budget-cash-flow" href="https://payhip.com/b/gRk0D">Get the $22 Tax Vault</a>
+      <a class="btn" href="https://payhip.com/b/gRk0D">Get the $22 Tax Vault</a>
     </div>
 
     <footer><a href="/">Back to SheetCraft Home</a></footer>
   </div>
 
+  <script>
+    (async function () {
+      const ctaEl = document.getElementById("dynamic-cta");
+      if (!ctaEl) return;
+
+      const topicId = ctaEl.getAttribute("data-topic-id");
+      if (!topicId) return;
+
+      try {
+        const res = await fetch("/site-config.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const config = await res.json();
+        const topicConfig = config[topicId];
+        if (!topicConfig) return;
+
+        if (topicConfig.product_title) {
+          ctaEl.textContent = topicConfig.product_title;
+        }
+        if (topicConfig.cta_url) {
+          ctaEl.href = topicConfig.cta_url;
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Keeps incoming UTM query parameters intact for attribution -->
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
