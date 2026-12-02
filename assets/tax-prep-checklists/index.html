@@ -41,7 +41,7 @@
       <h2>Download the Free Tax Prep Starter Sheet</h2>
       <p>Get the free starter sheet delivered straight to your email.</p>
       <!-- PASTE SYSTEME.IO EMBEDDED OPT-IN FORM CODE HERE -->
-      <a class="btn" id="dynamic-cta" data-topic-id="tax-prep-checklists" href="https://payhip.com/b/hPL68">Get Free Starter Sheet</a>
+      <a class="btn" href="https://payhip.com/b/hPL68">Get Free Starter Sheet</a>
     </div>
 
     <div class="upsell">
@@ -53,6 +53,31 @@
     <footer><a href="/">Back to SheetCraft Home</a></footer>
   </div>
 
+  <!-- 1. Dynamic offer sync from site-config.json -->
+  <script>
+    (async function () {
+      const ctaEl = document.getElementById("dynamic-cta");
+      if (!ctaEl) return;
+
+      const topicId = ctaEl.getAttribute("data-topic-id");
+      if (!topicId) return;
+
+      try {
+        const res = await fetch("/site-config.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const config = await res.json();
+        const topicConfig = config[topicId];
+        if (!topicConfig) return;
+
+        if (topicConfig.product_title) {
+          ctaEl.textContent = topicConfig.product_title;
+        }
+        if (topicConfig.cta_url) {
+          ctaEl.href = topicConfig.cta_url;
+        }
+      } catch (_) {}
+    })();
+  </script>
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
