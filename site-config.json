@@ -1,4 +1,43 @@
 {
+  "updated_at": "2026-12-03T12:01:19.937Z",
+  "free_product": {
+    "product_id": "PROD-FREE-01",
+    "product_title": "SheetCraft Starter Money Tracker",
+    "decision_angle": "Simple 10-minute income and expense tracking for freelancers and side hustlers",
+    "price_usd": "$0.00",
+    "topic_id": "freelance-expense-trackers",
+    "cta_url": "https://payhip.com/b/hPL68",
+    "card_badge": "Free Starter",
+    "launch_month": "2026-11",
+    "display_order": 0,
+    "target_buyer": "Freelancers & Side Hustlers"
+  },
+  "paid_products": [
+    {
+      "product_id": "PROD-PAID-22",
+      "product_title": "SheetCraft $22 Tax Vault",
+      "decision_angle": "Full-year bookkeeping, Schedule C tax deductions, and quarterly Form 1040-ES planning",
+      "price_usd": "$22.00",
+      "topic_id": "tax-prep-checklists",
+      "cta_url": "https://payhip.com/b/gRk0D",
+      "card_badge": "All-in-One Vault",
+      "launch_month": "2026-11",
+      "display_order": 1,
+      "target_buyer": "Self-Employed & Quarterly Tax Filers"
+    },
+    {
+      "product_id": "PROD-1900-03",
+      "product_title": "SheetCraft 2026 Year-End Tax Deduction Finder",
+      "decision_angle": "Instantly calculate your missing 2026 Schedule C deductions and maximize write-offs before December 31st.",
+      "price_usd": "$19.00",
+      "topic_id": "tax-deduction-spreadsheets",
+      "cta_url": "https://payhip.com/b/HQ9hI",
+      "card_badge": "Year-End Tax",
+      "launch_month": "2026-12",
+      "display_order": 2,
+      "target_buyer": "US Freelancers & Schedule C Filers"
+    }
+  ],
   "tax-prep-checklists": {
     "product_title": "SheetCraft $22 Tax Vault",
     "cta_url": "https://payhip.com/b/gRk0D"
@@ -8,15 +47,15 @@
     "cta_url": "https://payhip.com/b/gRk0D"
   },
   "freelance-expense-trackers": {
-    "product_title": "SheetCraft Starter Money Tracker (Free)",
-    "cta_url": "https://payhip.com/b/hPL68"
-  },
-  "tax-deduction-spreadsheets": {
     "product_title": "SheetCraft $22 Tax Vault",
     "cta_url": "https://payhip.com/b/gRk0D"
   },
+  "tax-deduction-spreadsheets": {
+    "product_title": "SheetCraft 2026 Year-End Tax Deduction Finder",
+    "cta_url": "https://payhip.com/b/HQ9hI"
+  },
   "budget-cash-flow": {
-    "product_title": "SheetCraft Starter Money Tracker (Free)",
-    "cta_url": "https://payhip.com/b/hPL68"
+    "product_title": "SheetCraft $22 Tax Vault",
+    "cta_url": "https://payhip.com/b/gRk0D"
   }
 }
