@@ -194,35 +194,82 @@ ul.checklist li:last-child {
 
 #paid-products-catalog {
   display: grid;
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
   margin-top: 20px;
+  align-items: stretch;
 }
 
-#paid-products-catalog .card {
+#paid-products-catalog .card,
+.product-card {
+  display: flex;
+  flex-direction: column;
   margin-bottom: 0;
   background: var(--bg);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-#paid-products-catalog .card:hover {
-  border-color: #86efac;
+#paid-products-catalog .card:hover,
+.product-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
-#paid-products-catalog h4 {
-  margin: 6px 0 8px;
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.product-meta .badge {
+  margin-bottom: 0;
+}
+
+.product-price {
   font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+#paid-products-catalog h4,
+.product-card h4 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
   line-height: 1.35;
 }
 
-#paid-products-catalog p {
-  margin: 0 0 8px;
+#paid-products-catalog p,
+.product-desc {
+  margin: 0 0 12px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
 }
 
+.product-buyer,
 #paid-products-catalog small {
+  margin: 0 0 16px;
+  font-size: 0.84rem;
   color: var(--muted);
+}
+
+.product-actions {
+  margin-top: auto;
+}
+
+.product-actions .btn,
+#paid-products-catalog .btn {
+  width: 100%;
+  text-align: center;
+  margin-top: auto;
 }
 
 .topics-grid {
