@@ -76,12 +76,7 @@
           ctaEl.href = topicConfig.cta_url;
         }
       } catch (_) {}
-    })();
-  </script>
-
-  <!-- Keeps incoming UTM query parameters intact for attribution -->
-  <script>
-    (function () {
+  
       const params = new URLSearchParams(window.location.search);
       if (![...params.keys()].length) return;
       document.querySelectorAll('a[href]').forEach((link) => {
