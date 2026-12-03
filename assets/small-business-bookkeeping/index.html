@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Small Business Bookkeeping Templates & Monthly Logs | SheetCraft</title>
+  <title>Small Business Bookkeeping Templates &amp; Monthly Logs | SheetCraft</title>
   <meta name="description" content="Keep monthly small business bookkeeping simple with structured income and expense logs. Start with our free starter sheet." />
   <link rel="canonical" href="https://yourdomain.com/small-business-bookkeeping/" />
   <link rel="stylesheet" href="/assets/styles.css" />
@@ -31,13 +31,13 @@
     <div class="card">
       <h2>Built for Everyday Consistency</h2>
       <ul class="checklist">
-        <li><strong>Monthly Inflow & Outflow Log:</strong> Record revenue and operating expenses in a clean, repeatable format.</li>
+        <li><strong>Monthly Inflow &amp; Outflow Log:</strong> Record revenue and operating expenses in a clean, repeatable format.</li>
         <li><strong>Month-over-Month Visibility:</strong> Spot rising costs or seasonal dips early while there is time to adjust.</li>
         <li><strong>Clean Hand-Off Ready:</strong> Keep tidy records that are easy to review yourself or share with an accountant.</li>
       </ul>
     </div>
 
-  <div class="optin-box">
+    <div class="optin-box">
       <h2>Grab the Free Starter Sheet</h2>
       <p id="free-product-desc">Get the free starter sheet sent straight to your inbox.</p>
       <a class="btn" id="free-sheet-cta" href="https://payhip.com/b/hPL68">Get Free Starter Sheet</a>
@@ -45,8 +45,8 @@
 
     <div class="upsell">
       <h3>Featured &amp; All Live Spreadsheets</h3>
-      <p>Featured pick for Freelance Expense Trackers: <strong id="topic-featured-title">SheetCraft Spreadsheets</strong></p>
-      <a class="btn" id="dynamic-cta" data-topic-id="freelance-expense-trackers" href="https://payhip.com/b/gRk0D">Explore Featured Template</a>
+      <p>Featured pick for Small Business Bookkeeping: <strong id="topic-featured-title">SheetCraft Spreadsheets</strong></p>
+      <a class="btn" id="dynamic-cta" data-topic-id="small-business-bookkeeping" href="https://payhip.com/b/gRk0D">Explore Featured Template</a>
       <div id="paid-products-catalog"></div>
     </div>
 
@@ -56,26 +56,63 @@
   <script>
     (async function () {
       const ctaEl = document.getElementById("dynamic-cta");
-      if (!ctaEl) return;
-
-      const topicId = ctaEl.getAttribute("data-topic-id");
-      if (!topicId) return;
+      const topicFeaturedEl = document.getElementById("topic-featured-title");
+      const freeCtaEl = document.getElementById("free-sheet-cta");
+      const freeDescEl = document.getElementById("free-product-desc");
+      const catalogEl = document.getElementById("paid-products-catalog");
+      const topicId = ctaEl ? ctaEl.getAttribute("data-topic-id") : "";
 
       try {
-        const res = await fetch("/site-config.json", { cache: "no-store" });
+        const res = await fetch("/site-config.json?v=" + Date.now(), { cache: "no-store" });
         if (!res.ok) return;
         const config = await res.json();
-        const topicConfig = config[topicId];
-        if (!topicConfig) return;
 
-        if (topicConfig.product_title) {
-          ctaEl.textContent = topicConfig.product_title;
+        if (config.free_product && freeCtaEl) {
+          freeCtaEl.textContent = `${config.free_product.product_title} (${config.free_product.price_usd || "Free"})`;
+          freeCtaEl.href = config.free_product.cta_url;
+          if (freeDescEl && config.free_product.decision_angle) {
+            freeDescEl.textContent = config.free_product.decision_angle;
+          }
         }
-        if (topicConfig.cta_url) {
-          ctaEl.href = topicConfig.cta_url;
+
+        if (topicId && config[topicId] && ctaEl) {
+          if (config[topicId].product_title) {
+            ctaEl.textContent = `Get ${config[topicId].product_title}`;
+            if (topicFeaturedEl) {
+              topicFeaturedEl.textContent = config[topicId].product_title;
+            }
+          }
+          if (config[topicId].cta_url) {
+            ctaEl.href = config[topicId].cta_url;
+          }
+        }
+
+        if (catalogEl && Array.isArray(config.paid_products)) {
+          const orderedPaid = [...config.paid_products].sort(
+            (a, b) => (a.display_order ?? 999) - (b.display_order ?? 999)
+          );
+
+          catalogEl.innerHTML = orderedPaid
+            .map(
+              (item) => `
+              <div class="card">
+                ${item.card_badge ? `<span class="badge">${item.card_badge}</span>` : ""}
+                <h4>${item.product_title} (${item.price_usd})</h4>
+                <p>${item.decision_angle}</p>
+                ${item.target_buyer ? `<p><small>Built for: ${item.target_buyer}</small></p>` : ""}
+                <a class="btn" href="${item.cta_url}">Get ${item.product_title}</a>
+              </div>
+            `
+            )
+            .join("");
         }
       } catch (_) {}
-    
+    })();
+  </script>
+
+  <!-- Keeps incoming UTM query parameters intact for attribution -->
+  <script>
+    (function () {
       const params = new URLSearchParams(window.location.search);
       if (![...params.keys()].length) return;
       document.querySelectorAll('a[href]').forEach((link) => {
