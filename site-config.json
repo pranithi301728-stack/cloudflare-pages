@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T14:50:24.166Z",
+  "updated_at": "2026-12-10T18:59:48.348Z",
   "free_product": {
     "product_id": "PROD-FREE-01",
     "product_title": "SheetCraft Starter Money Tracker",
@@ -15,7 +15,7 @@
   "paid_products": [
     {
       "product_id": "PROD-PAID-22",
-      "product_title": "SheetCraft $22 Tax Vault",
+      "product_title": "SheetCraft Tax Vault",
       "decision_angle": "Full-year bookkeeping, Schedule C tax deductions, and quarterly Form 1040-ES planning",
       "price_usd": "$22.00",
       "topic_id": "tax-prep-checklists",
@@ -39,7 +39,7 @@
     }
   ],
   "tax-prep-checklists": {
-    "product_title": "SheetCraft $22 Tax Vault",
+    "product_title": "SheetCraft Tax Vault",
     "cta_url": "https://payhip.com/b/gRk0D"
   },
   "small-business-bookkeeping": {
