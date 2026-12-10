@@ -13,12 +13,25 @@
   <link rel="stylesheet" href="/assets/styles.css" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-2G2VQQ6QR8"></script>
+  
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
     gtag('config', 'G-2G2VQQ6QR8');
+  </script>
+  
+  <script>
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href*="payhip.com"]');
+        if (!link) return;
+        gtag('event', 'payhip_click', {
+         link_text: (link.textContent || '').trim().slice(0, 80),
+         page_path: location.pathname,
+         transport_type: 'beacon'
+       });
+     });
   </script>
   
 </head>
@@ -37,7 +50,7 @@
 
     <span class="badge">Free Starter Sheet Included</span>
     <h1>Organize Your Taxes, Expenses & Monthly Numbers Without Messy Spreadsheets</h1>
-    <p class="lead">Choose the topic page that matches what you are working on right now, grab the free starter sheet, or explore the full $22 Tax Vault.</p>
+    <p class="lead">Choose the topic page that matches what you are working on right now, grab the free starter sheet, or explore our full Tax Vault.</p>
 
     <div class="topics-grid">
       <a class="topic-card" href="/assets/tax-prep-checklists/">
@@ -63,9 +76,9 @@
     </div>
 
     <div class="optin-box">
-      <h2>Get the Free Starter Sheet</h2>
-      <p id="free-product-desc">Enter your email below to receive the free starter sheet directly in your inbox.</p>
-      <!-- PASTE SYSTEME.IO EMBEDDED OPT-IN FORM CODE HERE -->
+      <h2>Enter your email to get the free starter sheet sent to your inbox.</h2>
+      <p id="free-product-desc">Click below to get the free starter sheet.</p>
+      <script async data-uid="157c41bad7" src="https://sheetcraft.kit.com/157c41bad7/index.js"></script>
       <a class="btn" id="free-sheet-cta" href="https://payhip.com/b/hPL68">Claim Free Starter Sheet</a>
     </div>
 
@@ -75,9 +88,11 @@
       <div id="paid-products-catalog"></div>
     </div>
 
-    <footer>
-      <p>SheetCraft • Practical templates for everyday financial organization.</p>
-    </footer>
+   <footer>
+     <p>SheetCraft • Practical templates for everyday financial organization.</p>
+     <p>Templates help you organize records and are not tax advice. Check with a tax professional.</p>
+     <p><a href="/privacy.html">Privacy</a></p>
+   </footer>
   </div>
 
    <script>
@@ -95,7 +110,7 @@
         const config = await res.json();
 
         if (config.free_product && freeCtaEl) {
-          freeCtaEl.textContent = `${config.free_product.product_title} (${config.free_product.price_usd || "Free"})`;
+          freeCtaEl.textContent =  "Get the Free Starter Sheet";
           freeCtaEl.href = config.free_product.cta_url;
           if (freeDescEl && config.free_product.decision_angle) {
             freeDescEl.textContent = config.free_product.decision_angle;
