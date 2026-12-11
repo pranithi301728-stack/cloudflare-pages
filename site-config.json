@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T13:06:58.804Z",
+  "updated_at": "2026-12-11T18:57:20.168Z",
   "free_product": {
     "product_id": "PROD-FREE-01",
     "product_title": "SheetCraft Starter Money Tracker",
@@ -26,7 +26,7 @@
       "target_buyer": "Self-Employed & Quarterly Tax Filers"
     },
     {
-      "product_id": "PROD-1900-03",
+      "product_id": "PROD-19-03",
       "product_title": "SheetCraft 2026 Year-End Tax Deduction Finder",
       "decision_angle": "Instantly calculate your missing 2026 Schedule C deductions and maximize write-offs before December 31st.",
       "price_usd": "$19.00",
