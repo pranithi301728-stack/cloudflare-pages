@@ -410,18 +410,60 @@ footer a:hover {
   letter-spacing: -0.02em;
 }
 
-/* Product Screenshot Thumbnail */
+/* Product Screenshot Gallery */
+#paid-products-catalog .product-gallery {
+  margin-bottom: 14px;
+}
+
 #paid-products-catalog .product-thumb {
   width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   overflow: hidden;
-  margin-bottom: 14px;
+  margin-bottom: 0;
   background: var(--surface);
 }
 
 #paid-products-catalog .product-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-strip {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.thumb-strip:has(.thumb-btn:only-child),
+.thumb-strip:empty {
+  display: none;
+}
+
+.thumb-btn {
+  flex: 0 0 54px;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.thumb-btn:hover,
+.thumb-btn.is-active {
+  border-color: var(--primary);
+  opacity: 1;
+}
+
+.thumb-btn img {
   display: block;
   width: 100%;
   height: 100%;
