@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SheetCraft | Tax, Bookkeeping & Expense Spreadsheets</title>
+  <title>SheetCraft | Tax, Bookkeeping &amp; Expense Spreadsheets</title>
   <meta name="description" content="Practical tax checklists, bookkeeping templates, and expense trackers for small businesses and freelancers. Start with our free starter sheet." />
   <link rel="canonical" href="https://cloudflare-pages.pranithi301728.workers.dev/" />
 
@@ -49,8 +49,40 @@
     </header>
 
     <span class="badge">Free Starter Sheet Included</span>
-    <h1>Organize Your Taxes, Expenses & Monthly Numbers Without Messy Spreadsheets</h1>
+    <h1>Organize Your Taxes, Expenses &amp; Monthly Numbers Without Messy Spreadsheets</h1>
     <p class="lead">Choose the topic page that matches what you are working on right now, grab the free starter sheet, or explore our full Tax Vault.</p>
+
+    <div class="trust-strip" aria-label="Product guarantees">
+      <span class="trust-pill">✓ Instant Google Sheets Copy</span>
+      <span class="trust-pill">✓ One-Time Payment (No Subscription)</span>
+      <span class="trust-pill">✓ Built for US Tax &amp; USD ($)</span>
+      <span class="trust-pill">✓ Works on Mac, PC &amp; Mobile</span>
+    </div>
+
+    <div class="sheet-preview" aria-label="Sample Google Sheets KPI dashboard preview">
+      <div class="sheet-preview-header">
+        <span>SheetCraft_Tax_Bookkeeping_Dashboard.gsheet</span>
+        <span>Live Auto-Sum Formulas • USD ($)</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <span class="kpi-label">Gross Income</span>
+          <span class="kpi-val">$68,400</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Deductible Write-Offs</span>
+          <span class="kpi-val">$14,250</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Net Profit</span>
+          <span class="kpi-val">$54,150</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Est. 25% Tax Set-Aside</span>
+          <span class="kpi-val">$13,538</span>
+        </div>
+      </div>
+    </div>
 
     <div class="topics-grid">
       <a class="topic-card" href="/assets/tax-prep-checklists/">
@@ -70,21 +102,60 @@
         <p>Spot and log potential write-offs before filing season.</p>
       </a>
       <a class="topic-card" href="/assets/budget-cash-flow/">
-        <strong>Personal Budget & Cash Flow</strong>
+        <strong>Personal Budget &amp; Cash Flow</strong>
         <p>Keep monthly bills, savings targets, and cash flow clear.</p>
       </a>
+    </div>
+
+    <div class="upsell">
+      <h3>Pro Spreadsheets</h3>
+      <p>Ready-to-copy Google Sheets systems built for US freelancers and small businesses:</p>
+      <div id="paid-products-catalog"></div>
+    </div>
+
+    <div class="compare-table" role="region" aria-label="Free Starter Sheet versus Pro Templates comparison">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Free Starter Sheet</th>
+            <th>Pro Templates ($19–$22)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Instant Google Sheets Copy</td>
+            <td>✓ Included</td>
+            <td>✓ Included</td>
+          </tr>
+          <tr>
+            <td>Automated Executive KPI Dashboard</td>
+            <td>Basic monthly totals</td>
+            <td>✓ Full P&amp;L + 25% Tax Set-Aside</td>
+          </tr>
+          <tr>
+            <td>US Schedule C &amp; Write-Off Categories</td>
+            <td>Starter categories</td>
+            <td>✓ Complete IRS-ready categories</td>
+          </tr>
+          <tr>
+            <td>500-Row Dynamic Formula Coverage</td>
+            <td>Up to 50 rows</td>
+            <td>✓ Pre-wired through Row 500</td>
+          </tr>
+          <tr>
+            <td>Pricing &amp; License</td>
+            <td>$0 Free</td>
+            <td>One-time payment (No subscription)</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="optin-box">
       <h2>Get the Free Starter Sheet</h2>
       <p id="free-product-desc">Click below to get the free starter sheet.</p>
       <a class="btn" id="free-sheet-cta" href="https://payhip.com/b/hPL68">Get the Free Starter Sheet</a>
-    </div>
-
-    <div class="upsell">
-      <h3>All Live Spreadsheets</h3>
-      <p>Every spreadsheet currently marked <strong>LIVE</strong> in our catalog, ordered by priority:</p>
-      <div id="paid-products-catalog"></div>
     </div>
 
    <footer>
@@ -109,7 +180,7 @@
         const config = await res.json();
 
         if (config.free_product && freeCtaEl) {
-          freeCtaEl.textContent =  "Get the Free Starter Sheet";
+          freeCtaEl.textContent = "Get the Free Starter Sheet";
           freeCtaEl.href = config.free_product.cta_url;
           if (freeDescEl && config.free_product.decision_angle) {
             freeDescEl.textContent = config.free_product.decision_angle;
@@ -134,17 +205,28 @@
           );
 
           catalogEl.innerHTML = orderedPaid
-            .map(
-              (item) => `
+            .map((item) => {
+              const imgSrc =
+                item.image_url ||
+                item.preview_image ||
+                `/assets/previews/${item.product_id}.png`;
+
+              return `
               <div class="card">
+                <div class="product-thumb">
+                  <img src="${imgSrc}" alt="${item.product_title} preview" loading="lazy" onerror="this.parentElement.style.display='none'" />
+                </div>
                 ${item.card_badge ? `<span class="badge">${item.card_badge}</span>` : ""}
-                <h4>${item.product_title} (${item.price_usd})</h4>
+                <h4>${item.product_title}</h4>
                 <p>${item.decision_angle}</p>
                 ${item.target_buyer ? `<p><small>Built for: ${item.target_buyer}</small></p>` : ""}
-                <a class="btn" href="${item.cta_url}">Get ${item.product_title}</a>
+                <div class="card-footer-row">
+                  <span class="price-tag">${item.price_usd}</span>
+                  <a class="btn" href="${item.cta_url}">Copy Instant Google Sheet →</a>
+                </div>
               </div>
-            `
-            )
+            `;
+            })
             .join("");
         }
       } catch (_) {}
