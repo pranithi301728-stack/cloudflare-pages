@@ -28,6 +28,119 @@
       });
     });
   </script>
+  <style>
+    .tab-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+    .tab-lightbox-backdrop.is-open {
+      display: flex;
+    }
+    .tab-lightbox-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .tab-lightbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .tab-lightbox-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .tab-lightbox-close {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-lightbox-close:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .tab-lightbox-stage {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .tab-lightbox-stage img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .tab-lightbox-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 8px;
+    }
+    .tab-lightbox-thumb {
+      padding: 4px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .tab-lightbox-thumb.is-active,
+    .tab-lightbox-thumb:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .tab-lightbox-thumb img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .preview-all-btn {
+      margin-top: 8px;
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preview-all-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -40,6 +153,38 @@
     <h1>Keep Potential Business Deductions Organized All Year</h1>
     <p class="lead">Good record-keeping makes reviewing business expenses much smoother when tax season arrives. Track categories as you go instead of guessing later.</p>
 
+    <div class="trust-strip" aria-label="Product guarantees">
+      <span class="trust-pill">✓ Instant Google Sheets Copy</span>
+      <span class="trust-pill">✓ One-Time Payment (No Subscription)</span>
+      <span class="trust-pill">✓ Built for US Schedule C &amp; USD ($)</span>
+      <span class="trust-pill">✓ Works on Mac, PC &amp; Mobile</span>
+    </div>
+
+    <div class="sheet-preview" aria-label="Sample US tax deduction KPI dashboard preview">
+      <div class="sheet-preview-header">
+        <span>SheetCraft_Schedule_C_Deduction_Finder.gsheet</span>
+        <span>Live Auto-Sum Formulas • USD ($)</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <span class="kpi-label">Total Business Income</span>
+          <span class="kpi-val">$68,400.00</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Schedule C Write-Offs</span>
+          <span class="kpi-val">$14,890.00</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Est. Tax Savings (25%)</span>
+          <span class="kpi-val">$3,722.50</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Net Taxable Profit</span>
+          <span class="kpi-val">$53,510.00</span>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <h2>How It Helps Your Workflow</h2>
       <ul class="checklist">
@@ -49,12 +194,6 @@
       </ul>
     </div>
 
-    <div class="optin-box">
-      <h2>Get the Free Starter Sheet</h2>
-      <p id="free-product-desc">Click below to get the free starter sheet.</p>
-      <a class="btn" id="free-sheet-cta" href="https://payhip.com/b/hPL68">Get the Free Starter Sheet</a>
-    </div>
-
     <div class="upsell">
       <h3>Featured &amp; All Live Spreadsheets</h3>
       <p>Featured pick for Tax Deduction Spreadsheets: <strong id="topic-featured-title">SheetCraft 2026 Year-End Tax Deduction Finder</strong></p>
@@ -62,11 +201,69 @@
       <div id="paid-products-catalog"></div>
     </div>
 
+    <div class="compare-table" role="region" aria-label="Free Starter Sheet versus Pro Templates comparison">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Free Starter Sheet</th>
+            <th>Pro Templates ($19–$22)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Instant Google Sheets Copy</td>
+            <td>✓ Included</td>
+            <td>✓ Included</td>
+          </tr>
+          <tr>
+            <td>Automated Deduction &amp; Tax Savings KPIs</td>
+            <td>Basic monthly totals</td>
+            <td>✓ Full Write-Off, Est. Tax Savings &amp; Profit View</td>
+          </tr>
+          <tr>
+            <td>US Schedule C &amp; Write-Off Categories</td>
+            <td>Starter categories</td>
+            <td>✓ Complete IRS-ready write-off categories</td>
+          </tr>
+          <tr>
+            <td>500-Row Dynamic Formula Coverage</td>
+            <td>Up to 50 rows</td>
+            <td>✓ Pre-wired through Row 500</td>
+          </tr>
+          <tr>
+            <td>Pricing &amp; License</td>
+            <td>$0 Free</td>
+            <td>One-time payment (No subscription)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="optin-box">
+      <h2>Get the Free Starter Sheet</h2>
+      <p id="free-product-desc">Click below to get the free starter sheet.</p>
+      <a class="btn" id="free-sheet-cta" href="https://payhip.com/b/hPL68">Get the Free Starter Sheet</a>
+    </div>
+
     <footer>
       <p>SheetCraft • Practical templates for everyday financial organization.</p>
       <p>Templates help you organize records and are not tax advice. Check with a tax professional.</p>
       <p><a href="/">Back to SheetCraft Home</a> • <a href="/privacy.html">Privacy</a></p>
     </footer>
+  </div>
+
+  <div class="tab-lightbox-backdrop" id="tab-lightbox" role="dialog" aria-modal="true" aria-labelledby="tab-lightbox-title">
+    <div class="tab-lightbox-dialog">
+      <div class="tab-lightbox-header">
+        <h4 class="tab-lightbox-title" id="tab-lightbox-title">Preview All Tabs</h4>
+        <button type="button" class="tab-lightbox-close" id="tab-lightbox-close" aria-label="Close preview modal">Close ✕</button>
+      </div>
+      <div class="tab-lightbox-stage">
+        <img id="tab-lightbox-img" src="" alt="Template tab preview" />
+      </div>
+      <div class="tab-lightbox-thumbs" id="tab-lightbox-thumbs"></div>
+    </div>
   </div>
 
   <script>
@@ -77,6 +274,80 @@
       const freeDescEl = document.getElementById("free-product-desc");
       const catalogEl = document.getElementById("paid-products-catalog");
       const topicId = ctaEl ? ctaEl.getAttribute("data-topic-id") : "";
+
+      const lightboxEl = document.getElementById("tab-lightbox");
+      const lightboxTitleEl = document.getElementById("tab-lightbox-title");
+      const lightboxImgEl = document.getElementById("tab-lightbox-img");
+      const lightboxThumbsEl = document.getElementById("tab-lightbox-thumbs");
+      const lightboxCloseEl = document.getElementById("tab-lightbox-close");
+
+      function openLightbox(productTitle, productId) {
+        if (!lightboxEl || !lightboxImgEl || !lightboxThumbsEl) return;
+        const tabUrls = [1, 2, 3, 4, 5, 6].map((n) => `/assets/previews/${productId}-${n}.png`);
+        if (lightboxTitleEl) {
+          lightboxTitleEl.textContent = `${productTitle} — Preview All Tabs`;
+        }
+        lightboxThumbsEl.innerHTML = "";
+        let firstValidSet = false;
+
+        tabUrls.forEach((src, index) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-lightbox-thumb";
+          btn.setAttribute("aria-label", `Tab ${index + 1}`);
+
+          const thumbImg = document.createElement("img");
+          thumbImg.src = src;
+          thumbImg.alt = `${productTitle} Tab ${index + 1}`;
+          thumbImg.onload = function () {
+            if (!firstValidSet) {
+              firstValidSet = true;
+              lightboxImgEl.src = src;
+              lightboxImgEl.alt = `${productTitle} Tab ${index + 1}`;
+              btn.classList.add("is-active");
+            }
+          };
+          thumbImg.onerror = function () {
+            btn.remove();
+          };
+
+          const label = document.createElement("span");
+          label.textContent = `Tab ${index + 1}`;
+
+          btn.appendChild(thumbImg);
+          btn.appendChild(label);
+          btn.addEventListener("click", function () {
+            lightboxImgEl.src = src;
+            lightboxImgEl.alt = `${productTitle} Tab ${index + 1}`;
+            lightboxThumbsEl.querySelectorAll(".tab-lightbox-thumb").forEach((el) => el.classList.remove("is-active"));
+            btn.classList.add("is-active");
+          });
+
+          lightboxThumbsEl.appendChild(btn);
+        });
+
+        lightboxImgEl.src = tabUrls[0];
+        lightboxImgEl.alt = `${productTitle} Tab 1`;
+        lightboxEl.classList.add("is-open");
+      }
+
+      function closeLightbox() {
+        if (lightboxEl) {
+          lightboxEl.classList.remove("is-open");
+        }
+      }
+
+      if (lightboxCloseEl) {
+        lightboxCloseEl.addEventListener("click", closeLightbox);
+      }
+      if (lightboxEl) {
+        lightboxEl.addEventListener("click", function (e) {
+          if (e.target === lightboxEl) closeLightbox();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeLightbox();
+      });
 
       try {
         const res = await fetch("/site-config.json?v=" + Date.now(), { cache: "no-store" });
@@ -109,40 +380,42 @@
           );
 
           catalogEl.innerHTML = orderedPaid
-            .map(
-              (item) => `
+            .map((item) => {
+              const pid = item.product_id || "";
+              const primaryImg = `/assets/previews/${pid}-1.png`;
+              const fallbackImg = `/assets/previews/${pid}.png`;
+              const safeTitle = (item.product_title || "Spreadsheet Template").replace(/"/g, "&quot;");
+
+              return `
               <div class="card">
+                <div class="product-gallery">
+                  <div class="product-thumb">
+                    <img
+                      class="main-preview-img"
+                      src="${primaryImg}"
+                      data-fallback="${fallbackImg}"
+                      alt="${safeTitle} preview"
+                      onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else { this.closest('.product-thumb').style.display = 'none'; }"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    class="preview-all-btn"
+                    data-product-id="${pid}"
+                    data-product-title="${safeTitle}"
+                  >Preview All Tabs</button>
+                </div>
                 ${item.card_badge ? `<span class="badge">${item.card_badge}</span>` : ""}
-                <h4>${item.product_title} (${item.price_usd})</h4>
+                <h4>${item.product_title}</h4>
                 <p>${item.decision_angle}</p>
                 ${item.target_buyer ? `<p><small>Built for: ${item.target_buyer}</small></p>` : ""}
-                <a class="btn" href="${item.cta_url}">Get ${item.product_title}</a>
+                <div class="card-footer-row">
+                  <span class="price-tag">${item.price_usd}</span>
+                  <a class="btn" href="${item.cta_url}">Copy Instant Google Sheet →</a>
+                </div>
               </div>
-            `
-            )
+            `;
+            })
             .join("");
-        }
-      } catch (_) {}
-    })();
-  </script>
 
-  <!-- Keeps incoming UTM query parameters intact for attribution -->
-  <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      if (![...params.keys()].length) return;
-      document.querySelectorAll('a[href]').forEach((link) => {
-        const href = link.getAttribute('href');
-        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
-        try {
-          const url = new URL(href, window.location.origin);
-          params.forEach((value, key) => {
-            if (!url.searchParams.has(key)) url.searchParams.set(key, value);
-          });
-          link.setAttribute('href', url.toString());
-        } catch (_) {}
-      });
-    })();
-  </script>
-</body>
-</html>
+          catalogEl.addEventListener("click",
