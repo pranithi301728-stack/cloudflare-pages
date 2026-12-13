@@ -206,15 +206,36 @@
 
           catalogEl.innerHTML = orderedPaid
             .map((item) => {
-              const imgSrc =
-                item.image_url ||
-                item.preview_image ||
-                `/assets/previews/${item.product_id}.png`;
+              const images = Array.isArray(item.images) && item.images.length
+                ? item.images
+                : item.image_url || item.preview_image
+                ? [item.image_url || item.preview_image]
+                : [1, 2, 3, 4, 5].map((n) => `/assets/previews/${item.product_id}-${n}.png`);
+
+              const thumbsHtml = images
+                .map(
+                  (src, idx) => `
+                    <button type="button" class="thumb-btn${idx === 0 ? " is-active" : ""}" data-src="${src}" aria-label="View screenshot ${idx + 1}">
+                      <img src="${src}" alt="" loading="lazy" onerror="this.parentElement.remove()" />
+                    </button>
+                  `
+                )
+                .join("");
 
               return `
               <div class="card">
-                <div class="product-thumb">
-                  <img src="${imgSrc}" alt="${item.product_title} preview" loading="lazy" onerror="this.parentElement.style.display='none'" />
+                <div class="product-gallery">
+                  <div class="product-thumb">
+                    <img
+                      class="main-preview-img"
+                      src="${images[0]}"
+                      data-fallback="/assets/previews/${item.product_id}.png"
+                      alt="${item.product_title} preview"
+                      loading="lazy"
+                      onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else { this.closest('.product-gallery').style.display = 'none'; }"
+                    />
+                  </div>
+                  <div class="thumb-strip">${thumbsHtml}</div>
                 </div>
                 ${item.card_badge ? `<span class="badge">${item.card_badge}</span>` : ""}
                 <h4>${item.product_title}</h4>
@@ -228,6 +249,17 @@
             `;
             })
             .join("");
+
+          catalogEl.addEventListener("click", (e) => {
+            const btn = e.target.closest(".thumb-btn");
+            if (!btn) return;
+            const gallery = btn.closest(".product-gallery");
+            const mainImg = gallery && gallery.querySelector(".main-preview-img");
+            if (!mainImg) return;
+            mainImg.src = btn.dataset.src;
+            gallery.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+          });
         }
       } catch (_) {}
     })();
