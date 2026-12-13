@@ -224,15 +224,13 @@
 
               return `
               <div class="card">
-                <div class="product-gallery">
+                <div class="product-gallery" data-candidates='${JSON.stringify(images)}' data-idx="0">
                   <div class="product-thumb">
                     <img
                       class="main-preview-img"
                       src="${images[0]}"
-                      data-fallback="/assets/previews/${item.product_id}.png"
                       alt="${item.product_title} preview"
-                      loading="lazy"
-                      onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else { this.closest('.product-gallery').style.display = 'none'; }"
+                      onerror="const g = this.closest('.product-gallery'); const list = JSON.parse(g.dataset.candidates || '[]'); const next = Number(g.dataset.idx || 0) + 1; if (next < list.length) { g.dataset.idx = String(next); this.src = list[next]; } else { g.style.display = 'none'; }"
                     />
                   </div>
                   <div class="thumb-strip">${thumbsHtml}</div>
