@@ -150,40 +150,22 @@
     </header>
 
     <span class="badge">Free Starter Sheet Included</span>
-    <h1>Simple Monthly Bookkeeping for Small Businesses</h1>
-    <p class="lead">You don't need complicated accounting software just to know what came in, what went out, and how each month performed.</p>
+    <h1>Monthly Income and Expense Log for Solo Founders</h1>
+    <p class="lead">Track what came in, what went out, and how each month performed in one Google Sheet. No accounting software needed.</p>
 
-    <div class="trust-strip" aria-label="Product guarantees">
-      <span class="trust-pill">✓ Instant Google Sheets Copy</span>
-      <span class="trust-pill">✓ One-Time Payment (No Subscription)</span>
-      <span class="trust-pill">✓ Built for US Bookkeeping &amp; USD ($)</span>
-      <span class="trust-pill">✓ Works on Mac, PC &amp; Mobile</span>
+    <div class="hero-cta">
+      <a class="btn" id="dynamic-cta" data-topic-id="small-business-bookkeeping" href="https://payhip.com/b/hPL68">Get the Free Starter Sheet</a>
+      <p class="fine-print">Templates organize your records and are not tax advice. Check with a tax professional.</p>
     </div>
 
-    <div class="sheet-preview" aria-label="Sample small business bookkeeping KPI dashboard preview">
-      <div class="sheet-preview-header">
-        <span>SheetCraft_Monthly_Bookkeeping_Ledger.gsheet</span>
-        <span>Live Auto-Sum Formulas • USD ($)</span>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <span class="kpi-label">Monthly Gross Revenue</span>
-          <span class="kpi-val">$18,450.00</span>
-        </div>
-        <div class="kpi-box">
-          <span class="kpi-label">Operating Expenses</span>
-          <span class="kpi-val">$6,120.00</span>
-        </div>
-        <div class="kpi-box">
-          <span class="kpi-label">Monthly Net Profit</span>
-          <span class="kpi-val">$12,330.00</span>
-        </div>
-        <div class="kpi-box">
-          <span class="kpi-label">Profit Margin</span>
-          <span class="kpi-val">66.8%</span>
-        </div>
-      </div>
+    <div class="trust-strip" aria-label="Product highlights"><span class="trust-pill">✓ Free Starter Sheet</span><span class="trust-pill">✓ Instant Google Sheets Copy</span></div>
+
+    <div class="who-for">
+      <p><strong>Who it's for:</strong> Sole proprietors and LLC owners with simple books.</p>
+      <p><strong>Not for:</strong> Businesses with payroll, inventory, or accrual accounting.</p>
     </div>
+
+
 
     <div class="card">
       <h2>Built for Everyday Consistency</h2>
@@ -195,9 +177,7 @@
     </div>
 
     <div class="upsell">
-      <h3>Featured &amp; All Live Spreadsheets</h3>
-      <p>Our most popular template:</p>
-      <a class="btn" id="dynamic-cta" data-topic-id="small-business-bookkeeping" href="https://payhip.com/b/gRk0D">Explore Our Most Popular Template</a>
+      <h3>More SheetCraft Templates</h3>
       <div id="paid-products-catalog"></div>
     </div>
 
@@ -240,12 +220,6 @@
       </table>
     </div>
 
-    <div class="optin-box">
-      <h2>Get the Free Starter Sheet</h2>
-      <p id="free-product-desc">Click below to get the free starter sheet.</p>
-      <a class="btn" id="free-sheet-cta" href="https://payhip.com/b/hPL68">Get the Free Starter Sheet</a>
-    </div>
-
     <footer>
       <p>SheetCraft • Practical templates for everyday financial organization.</p>
       <p>Templates help you organize records and are not tax advice. Check with a tax professional.</p>
@@ -280,4 +254,150 @@
       const lightboxThumbsEl = document.getElementById("tab-lightbox-thumbs");
       const lightboxCloseEl = document.getElementById("tab-lightbox-close");
 
-      function openLightbox(product
+      function openLightbox(productTitle, productId) {
+        if (!lightboxEl || !lightboxImgEl || !lightboxThumbsEl) return;
+        const tabUrls = ((window.SHEETCRAFT_PREVIEW_FILES || {})[productId] || []).map((f) => `/assets/previews/${f}`); if (!tabUrls.length) return;
+        if (lightboxTitleEl) {
+          lightboxTitleEl.textContent = `${productTitle} — Preview All Tabs`;
+        }
+        lightboxThumbsEl.innerHTML = "";
+        let firstValidSet = false;
+
+        tabUrls.forEach((src, index) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-lightbox-thumb";
+          btn.setAttribute("aria-label", `Tab ${index + 1}`);
+
+          const thumbImg = document.createElement("img");
+          thumbImg.src = src;
+          thumbImg.alt = `${productTitle} Tab ${index + 1}`;
+          thumbImg.onload = function () {
+            if (!firstValidSet) {
+              firstValidSet = true;
+              lightboxImgEl.src = src;
+              lightboxImgEl.alt = `${productTitle} Tab ${index + 1}`;
+              btn.classList.add("is-active");
+            }
+          };
+          thumbImg.onerror = function () {
+            btn.remove();
+          };
+
+          const label = document.createElement("span");
+          label.textContent = `Tab ${index + 1}`;
+
+          btn.appendChild(thumbImg);
+          btn.appendChild(label);
+          btn.addEventListener("click", function () {
+            lightboxImgEl.src = src;
+            lightboxImgEl.alt = `${productTitle} Tab ${index + 1}`;
+            lightboxThumbsEl.querySelectorAll(".tab-lightbox-thumb").forEach((el) => el.classList.remove("is-active"));
+            btn.classList.add("is-active");
+          });
+
+          lightboxThumbsEl.appendChild(btn);
+        });
+
+        lightboxImgEl.src = tabUrls[0];
+        lightboxImgEl.alt = `${productTitle} Tab 1`;
+        lightboxEl.classList.add("is-open");
+      }
+
+      function closeLightbox() {
+        if (lightboxEl) {
+          lightboxEl.classList.remove("is-open");
+        }
+      }
+
+      if (lightboxCloseEl) {
+        lightboxCloseEl.addEventListener("click", closeLightbox);
+      }
+      if (lightboxEl) {
+        lightboxEl.addEventListener("click", function (e) {
+          if (e.target === lightboxEl) closeLightbox();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      try {
+        const res = await fetch("/site-config.json?v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const config = await res.json();
+
+        if (config.free_product && freeCtaEl) {
+          freeCtaEl.textContent = "Get the Free Starter Sheet";
+          freeCtaEl.href = config.free_product.cta_url;
+          if (freeDescEl && config.free_product.decision_angle) {
+            freeDescEl.textContent = config.free_product.decision_angle;
+          }
+        }
+
+        if (topicId && config[topicId] && ctaEl) {
+          if (config[topicId].product_title) {
+            ctaEl.textContent = `Get ${config[topicId].product_title}`;
+          }
+          if (config[topicId].cta_url) {
+            ctaEl.href = config[topicId].cta_url;
+          }
+        }
+
+        if (catalogEl && Array.isArray(config.paid_products)) {
+          const orderedPaid = [...config.paid_products].sort(
+            (a, b) => (a.display_order ?? 999) - (b.display_order ?? 999)
+          );
+
+          catalogEl.innerHTML = orderedPaid
+            .map((item) => {
+              const pid = item.product_id || "";
+              const _pf = (window.SHEETCRAFT_PREVIEW_FILES || {})[pid] || []; const primaryImg = _pf[0] ? `/assets/previews/${_pf[0]}` : "";
+              const fallbackImg = "";
+              const safeTitle = (item.product_title || "Spreadsheet Template").replace(/"/g, "&quot;");
+
+              return `
+              <div class="card">
+                <div class="product-gallery">
+                  <div class="product-thumb">
+                    <img
+                      class="main-preview-img"
+                      src="${primaryImg}"
+                      data-fallback="${fallbackImg}"
+                      alt="${safeTitle} preview"
+                      onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else { this.closest('.product-thumb').style.display = 'none'; }"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    class="preview-all-btn"
+                    data-product-id="${pid}"
+                    data-product-title="${safeTitle}"
+                  >Preview All Tabs</button>
+                </div>
+                ${item.card_badge ? `<span class="badge">${item.card_badge}</span>` : ""}
+                <h4>${item.product_title}</h4>
+                <p>${item.decision_angle}</p>
+                ${item.target_buyer ? `<p><small>Built for: ${item.target_buyer}</small></p>` : ""}
+                <div class="card-footer-row">
+                  <span class="price-tag">${item.price_usd}</span>
+                  <a class="btn" href="${item.cta_url}">Copy Instant Google Sheet →</a>
+                </div>
+              </div>
+            `;
+            })
+            .join("");
+
+          catalogEl.addEventListener("click", function (e) {
+            const btn = e.target.closest(".preview-all-btn");
+            if (!btn) return;
+            openLightbox(btn.dataset.productTitle || "Spreadsheet Template", btn.dataset.productId || "");
+          });
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script src="/assets/previews.js"></script>
+  <script src="/assets/utm.js" defer></script>
+</body>
+</html>
