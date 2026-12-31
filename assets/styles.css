@@ -565,3 +565,18 @@ footer a:hover {
     width: 100%;
   }
 }
+
+/* Quiet text link for the free starter sheet (secondary to the primary paid CTA). */
+.text-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--primary-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-link:hover {
+  color: var(--primary);
+}
