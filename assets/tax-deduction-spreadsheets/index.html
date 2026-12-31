@@ -150,40 +150,23 @@
     </header>
 
     <span class="badge">Free Starter Sheet Included</span>
-    <h1>Keep Potential Business Deductions Organized All Year</h1>
-    <p class="lead">Good record-keeping makes reviewing business expenses much smoother when tax season arrives. Track categories as you go instead of guessing later.</p>
+    <h1>Find Missed Schedule C Deductions Before You File</h1>
+    <div class="hero-preview"><img src="/assets/previews/PROD-19-03-2.png" alt="SheetCraft Year-End Tax Deduction Finder spreadsheet preview" width="1919" height="810" loading="eager" /></div>
+    <p class="lead">Log business expenses by Schedule C category as you go, then review them before you file.</p>
 
-    <div class="trust-strip" aria-label="Product guarantees">
-      <span class="trust-pill">✓ Instant Google Sheets Copy</span>
-      <span class="trust-pill">✓ One-Time Payment (No Subscription)</span>
-      <span class="trust-pill">✓ Built for US Schedule C &amp; USD ($)</span>
-      <span class="trust-pill">✓ Works on Mac, PC &amp; Mobile</span>
+    <div class="hero-cta">
+      <a class="btn" id="dynamic-cta" data-topic-id="tax-deduction-spreadsheets" href="https://payhip.com/b/HQ9hI">Get the Year-End Tax Deduction Finder</a>
+      <p class="fine-print">Templates organize your records and are not tax advice. Check with a tax professional.</p>
     </div>
 
-    <div class="sheet-preview" aria-label="Sample US tax deduction KPI dashboard preview">
-      <div class="sheet-preview-header">
-        <span>SheetCraft_Schedule_C_Deduction_Finder.gsheet</span>
-        <span>Live Auto-Sum Formulas • USD ($)</span>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <span class="kpi-label">Total Business Income</span>
-          <span class="kpi-val">$68,400.00</span>
-        </div>
-        <div class="kpi-box">
-          <span class="kpi-label">Schedule C Write-Offs</span>
-          <span class="kpi-val">$14,890.00</span>
-        </div>
-        <div class="kpi-box">
-          <span class="kpi-label">Est. Tax Savings (25%)</span>
-          <span class="kpi-val">$3,722.50</span>
-        </div>
-        <div class="kpi-box">
-          <span class="kpi-label">Net Taxable Profit</span>
-          <span class="kpi-val">$53,510.00</span>
-        </div>
-      </div>
+    <div class="trust-strip" aria-label="Product highlights"><span class="trust-pill">✓ Instant Google Sheets Copy</span><span class="trust-pill">✓ One-Time Payment (No Subscription)</span></div>
+
+    <div class="who-for">
+      <p><strong>Who it's for:</strong> Sole proprietors filing Schedule C.</p>
+      <p><strong>Not for:</strong> Anyone without business income.</p>
     </div>
+
+
 
     <div class="card">
       <h2>How It Helps Your Workflow</h2>
@@ -195,9 +178,8 @@
     </div>
 
     <div class="upsell">
-      <h3>Featured &amp; All Live Spreadsheets</h3>
+      <h3>More SheetCraft Templates</h3>
       <p>Featured pick for Tax Deduction Spreadsheets: <strong id="topic-featured-title">SheetCraft 2026 Year-End Tax Deduction Finder</strong></p>
-      <a class="btn" id="dynamic-cta" data-topic-id="tax-deduction-spreadsheets" href="https://payhip.com/b/HQ9hI">Explore Featured Template</a>
       <div id="paid-products-catalog"></div>
     </div>
 
@@ -243,7 +225,7 @@
     <div class="optin-box">
       <h2>Get the Free Starter Sheet</h2>
       <p id="free-product-desc">Click below to get the free starter sheet.</p>
-      <a class="btn" id="free-sheet-cta" href="https://payhip.com/b/hPL68">Get the Free Starter Sheet</a>
+      <a class="text-link" id="free-sheet-cta" href="https://payhip.com/b/hPL68">Get the Free Starter Sheet</a>
     </div>
 
     <footer>
@@ -269,7 +251,6 @@
   <script>
     (async function () {
       const ctaEl = document.getElementById("dynamic-cta");
-      const topicFeaturedEl = document.getElementById("topic-featured-title");
       const freeCtaEl = document.getElementById("free-sheet-cta");
       const freeDescEl = document.getElementById("free-product-desc");
       const catalogEl = document.getElementById("paid-products-catalog");
@@ -283,7 +264,7 @@
 
       function openLightbox(productTitle, productId) {
         if (!lightboxEl || !lightboxImgEl || !lightboxThumbsEl) return;
-        const tabUrls = [1, 2, 3, 4, 5, 6].map((n) => `/assets/previews/${productId}-${n}.png`);
+        const tabUrls = ((window.SHEETCRAFT_PREVIEW_FILES || {})[productId] || []).map((f) => `/assets/previews/${f}`); if (!tabUrls.length) return;
         if (lightboxTitleEl) {
           lightboxTitleEl.textContent = `${productTitle} — Preview All Tabs`;
         }
@@ -365,9 +346,6 @@
         if (topicId && config[topicId] && ctaEl) {
           if (config[topicId].product_title) {
             ctaEl.textContent = `Get ${config[topicId].product_title}`;
-            if (topicFeaturedEl) {
-              topicFeaturedEl.textContent = config[topicId].product_title;
-            }
           }
           if (config[topicId].cta_url) {
             ctaEl.href = config[topicId].cta_url;
@@ -382,8 +360,8 @@
           catalogEl.innerHTML = orderedPaid
             .map((item) => {
               const pid = item.product_id || "";
-              const primaryImg = `/assets/previews/${pid}-1.png`;
-              const fallbackImg = `/assets/previews/${pid}.png`;
+              const _pf = (window.SHEETCRAFT_PREVIEW_FILES || {})[pid] || []; const primaryImg = _pf[0] ? `/assets/previews/${_pf[0]}` : "";
+              const fallbackImg = "";
               const safeTitle = (item.product_title || "Spreadsheet Template").replace(/"/g, "&quot;");
 
               return `
@@ -418,4 +396,16 @@
             })
             .join("");
 
-          catalogEl.addEventListener("click",
+          catalogEl.addEventListener("click", function (e) {
+            const btn = e.target.closest(".preview-all-btn");
+            if (!btn) return;
+            openLightbox(btn.dataset.productTitle || "Spreadsheet Template", btn.dataset.productId || "");
+          });
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script src="/assets/previews.js"></script>
+  <script src="/assets/utm.js" defer></script>
+</body>
+</html>

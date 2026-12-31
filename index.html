@@ -155,7 +155,7 @@
     <div class="optin-box">
       <h2>Get the Free Starter Sheet</h2>
       <p id="free-product-desc">Click below to get the free starter sheet.</p>
-      <a class="btn" id="free-sheet-cta" href="https://payhip.com/b/hPL68">Get the Free Starter Sheet</a>
+      <a class="text-link" id="free-sheet-cta" href="https://payhip.com/b/hPL68">Get the Free Starter Sheet</a>
     </div>
 
    <footer>
@@ -210,7 +210,7 @@
                 ? item.images
                 : item.image_url || item.preview_image
                 ? [item.image_url || item.preview_image]
-                : [1, 2, 3, 4, 5].map((n) => `/assets/previews/${item.product_id}-${n}.png`);
+                : ((window.SHEETCRAFT_PREVIEW_FILES || {})[item.product_id] || []).map((f) => `/assets/previews/${f}`);
 
               const thumbsHtml = images
                 .map(
@@ -262,24 +262,7 @@
       } catch (_) {}
     })();
   </script>
-
-  <!-- Keeps incoming UTM query parameters intact for attribution -->
-  <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      if (![...params.keys()].length) return;
-      document.querySelectorAll('a[href]').forEach((link) => {
-        const href = link.getAttribute('href');
-        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
-        try {
-          const url = new URL(href, window.location.origin);
-          params.forEach((value, key) => {
-            if (!url.searchParams.has(key)) url.searchParams.set(key, value);
-          });
-          link.setAttribute('href', url.toString());
-        } catch (_) {}
-      });
-    })();
-  </script>
+  <script src="/assets/previews.js"></script>
+  <script src="/assets/utm.js" defer></script>
 </body>
 </html>
