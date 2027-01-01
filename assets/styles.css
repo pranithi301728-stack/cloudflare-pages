@@ -991,3 +991,108 @@ iframe {
     transform: none !important;
   }
 }
+
+/* ============ Full-window split layout (v6) ============ */
+
+.container,
+footer {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: clamp(16px, 2.5vw, 32px);
+  box-sizing: border-box;
+}
+
+/* Edge-to-edge navbar: brand far left, links far right */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 14px;
+}
+
+/* Hero band: one column on mobile, two on desktop */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.hero-main,
+.hero-side {
+  min-width: 0;
+}
+
+.hero-main h1 {
+  font-size: clamp(1.5rem, 2.4vw, 1.75rem);
+  margin-top: 10px;
+}
+
+.hero-main .lead {
+  max-width: 62ch;
+}
+
+/* Structured rows with hairline dividers for the who/not-for block */
+.hero-main .who-for {
+  margin: 12px 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.hero-main .who-for p {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-main .who-for p:last-child {
+  border-bottom: 0;
+}
+
+/* Right column: action panel */
+.hero-side .hero-preview {
+  margin-top: 0;
+}
+
+.hero-side .hero-cta .btn {
+  border-radius: 999px;
+  min-height: 44px;
+  width: 100%;
+}
+
+.hero-side .trust-strip {
+  margin-top: 12px;
+}
+
+@media (min-width: 900px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+    gap: 28px;
+  }
+
+  .hero-side {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero-side {
+    position: static;
+  }
+}
