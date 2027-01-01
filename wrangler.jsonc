@@ -2,6 +2,7 @@
   "name": "cloudflare-pages",
   "compatibility_date": "2026-11-30",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "previews": {}
   }
 }
